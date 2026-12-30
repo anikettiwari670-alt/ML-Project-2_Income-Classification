@@ -25,6 +25,7 @@ except Exception as exc:
 st.title("Income Classification App")
 
 st.write("Please Enter the Following Details to Classify Income:")
+st.warning("Educational demonstration only. The model uses demographic attributes, including race and sex, and may reproduce historical bias. Do not use it for employment, lending, insurance, or other consequential decisions.")
 
 # Create input fields for user to enter data.
 Age = st.number_input("Age", min_value = 0, step = 1)
