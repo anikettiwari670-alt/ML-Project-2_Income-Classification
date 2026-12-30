@@ -1,0 +1,33 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+# Virtual environments
+.venv/
+venv/
+env/
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+# Jupyter
+.ipynb_checkpoints/
+# Test and coverage output
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+# Operating system and temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+.streamlit/config.local.toml
