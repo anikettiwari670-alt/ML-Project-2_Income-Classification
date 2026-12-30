@@ -77,13 +77,16 @@ if st.button("Classify"):
 
     # Prediction.
     prediction = model.predict(df_scaled)
-    prediction_proba = model.predict_proba(df_scaled)
-
-    # Display Results.
     st.subheader("Prediction Result:")
-    if prediction[0] == 1:
-        st.success(f"Target Income: **>50K** 💰")
-        st.write(f"Confidence: {prediction_proba[0][1]*100:.2f}%")
+    positive_labels = {"1", ">50K", ">50K."}
+    is_high_income = str(prediction[0]).strip() in positive_labels
+    if is_high_income:
+        st.success("Target Income: **>50K** 💰")
     else:
-        st.info(f"Target Income: **<=50K** ⬇️")
-        st.write(f"Confidence: {prediction_proba[0][0]*100:.2f}%")
+        st.info("Target Income: **<=50K** ⬇️")
+
+    if hasattr(model, "predict_proba"):
+        probabilities = model.predict_proba(df_scaled)[0]
+        positive_indices = [i for i, label in enumerate(model.classes_) if str(label).strip() in positive_labels]
+        if positive_indices:
+            st.write(f"Confidence for >50K: {float(probabilities[positive_indices[0]]) * 100:.2f}%")
